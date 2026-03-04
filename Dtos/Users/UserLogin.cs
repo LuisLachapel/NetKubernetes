@@ -1,0 +1,7 @@
+namespace NetKubernetes.Dtos.Users;
+
+public class UserLogin
+{
+    public string Email { get; set; } = string.Empty;
+    public string Password = string.Empty;
+}
