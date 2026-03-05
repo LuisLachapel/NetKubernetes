@@ -1,5 +1,8 @@
+using System.Net;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using NetKubernetes.Dtos.Users;
+using NetKubernetes.Middleware;
 using NetKubernetes.Models;
 using NetKubernetes.Token;
 
@@ -43,7 +46,7 @@ public class UserRepository : IUserRepository
         var userName = _userSession.GetUserSession();
         var user = await _userManager.FindByNameAsync(userName);
         if (user is null)
-            throw new UnauthorizedAccessException("User not found.");
+            throw new MiddlewareException(HttpStatusCode.Unauthorized,new {message = "The User associated with the token does not found"});
         var response = TransformerUserToDto(user);
         return response;
     }
@@ -52,14 +55,35 @@ public class UserRepository : IUserRepository
     {
         var user = await _userManager.FindByEmailAsync(request.Email);
         if(user is null)
-            throw new UnauthorizedAccessException("User not found.");
-        await _signInManager.CheckPasswordSignInAsync(user,request.Password,false);
-        return TransformerUserToDto(user);
+            throw new  MiddlewareException(HttpStatusCode.Unauthorized,new {message = "The User's email does not found"});
+        
+        var result = await _signInManager.CheckPasswordSignInAsync(user,request.Password,false);
+        if (result.Succeeded)
+        {
+            return TransformerUserToDto(user);
+        }
+
+        throw new MiddlewareException(HttpStatusCode.Unauthorized,new {
+            message = "the credentials are incorrect"});
+        
 
     }
 
     public async Task<UserResponse> Register(UserRegistration request)
     {
+        var emailExists = await _context.Users.AnyAsync(x => x.Email == request.Email);
+        if (emailExists)
+        {
+            throw new MiddlewareException(HttpStatusCode.BadRequest,
+            new {message = "The email has already been registered"});
+        }
+
+        var userNameExists = await _context.Users.AnyAsync(x => x.UserName == request.UserName);
+        if (userNameExists)
+        {
+            throw new MiddlewareException(HttpStatusCode.BadRequest,
+            new {message = "The username has already been registered"});
+        }
         var user = new User
         {
             Name = request.Name,
@@ -68,7 +92,11 @@ public class UserRepository : IUserRepository
             Email = request.Email,
             Phone = request.Phone
         };
-        await _userManager.CreateAsync(user,request.Password);
-        return TransformerUserToDto(user);
+        var result = await _userManager.CreateAsync(user,request.Password);
+        if (result.Succeeded)
+        {
+            return TransformerUserToDto(user);
+        }
+        throw new Exception("the user could no be registered");
     }
 }

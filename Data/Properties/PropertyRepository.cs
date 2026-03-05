@@ -1,4 +1,6 @@
+using System.Net;
 using Microsoft.AspNetCore.Identity;
+using NetKubernetes.Middleware;
 using NetKubernetes.Models;
 using NetKubernetes.Token;
 
@@ -23,7 +25,14 @@ public class PropertyRepository : IPropertyRepository
         var user = await _userManager.FindByNameAsync(userName);
 
         if (user is null)
-            throw new UnauthorizedAccessException("User not found.");
+            throw new MiddlewareException(HttpStatusCode.Unauthorized, new {message = "User not found."});
+        
+        if(property is null)
+        {
+            throw new MiddlewareException(HttpStatusCode.BadRequest, 
+            new {message = "the property details are incorrect"});
+        }
+        
         property.CreateDate = DateTime.Now;
         property.UserId = Guid.Parse(user.Id);
         _context.Add(property);
