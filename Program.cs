@@ -1,4 +1,5 @@
 using AutoMapper;
+using DotNetEnv;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -15,6 +16,7 @@ using NetKubernetes.Profiles;
 using NetKubernetes.Token;
 
 var builder = WebApplication.CreateBuilder(args);
+Env.Load();
 var connectionString = builder.Configuration.GetConnectionString("SqlConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
@@ -47,11 +49,11 @@ builder.Services.AddSingleton<ISystemClock, SystemClock>();
 builder.Services.AddScoped<IJwtGenerator, JwtGenerator>();
 builder.Services.AddScoped<IUserSession, UserSession>();
 builder.Services.AddScoped<IUserRepository,UserRepository>();
-//builder.Services.AddScoped<IPropertyRepository, PropertyRepository>();
+builder.Services.AddScoped<IPropertyRepository, PropertyRepository>();
 
 
-var JwtSecret = builder.Configuration.GetConnectionString("JWT_SECRET");
-var key = new SymmetricSecurityKey(Convert.FromBase64String(JwtSecret!));
+var jwtSecret = Environment.GetEnvironmentVariable("JWT_SECRET");
+var key = new SymmetricSecurityKey(Convert.FromBase64String(jwtSecret!));
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 .AddJwtBearer(options => {
     options.TokenValidationParameters =  new TokenValidationParameters

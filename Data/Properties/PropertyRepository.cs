@@ -41,7 +41,12 @@ public class PropertyRepository : IPropertyRepository
 
     public void DeleteProperty(int id)
     {
-       var property = _context.Properties.First(x => x.Id == id);
+       var property = _context.Properties.FirstOrDefault(x => x.Id == id);
+        if(property is null)
+        {
+            throw new MiddlewareException(HttpStatusCode.BadRequest, 
+            new {message = "the property not found"});
+        }
        _context.Properties.Remove(property);
     }
 
@@ -50,10 +55,9 @@ public class PropertyRepository : IPropertyRepository
         return _context.Properties.ToList();
     }
 
-    public Property GetPropertyById(int id)
+    public Property? GetPropertyById(int id)
     {
-        var property = _context.Properties.First(x => x.Id == id);
-        return property;
+        return _context.Properties.FirstOrDefault(x => x.Id == id);
     }
 
     public bool SaveChanges()

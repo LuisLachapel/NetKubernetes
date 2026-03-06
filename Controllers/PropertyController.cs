@@ -1,6 +1,5 @@
 using System.Net;
 using AutoMapper;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using NetKubernetes.Data.Properties;
 using NetKubernetes.Dtos.Properties;
@@ -42,14 +41,14 @@ public class PropertyController: ControllerBase
     }
 
     [HttpPost]
-    public ActionResult<PropertyResponse> Insert([FromBody] PropertyRequest request)
+    public async  Task<ActionResult<PropertyResponse>> Insert([FromBody] PropertyRequest request)
     {
         var model = _mapper.Map<Property>(request);
-        _repository.CreateProperty(model);
+        await _repository.CreateProperty(model);
         _repository.SaveChanges();
 
         var response = _mapper.Map<PropertyResponse>(model);
-        return CreatedAtRoute(nameof(GetById), new {response.Id},response);
+        return CreatedAtAction(nameof(GetById), new { id = response.Id }, response);
     }
 
     [HttpDelete("{id}")]

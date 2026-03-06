@@ -8,6 +8,12 @@ namespace NetKubernetes.Token;
 
 public class JwtGenerator : IJwtGenerator
 {
+    private readonly IConfiguration _configuration;
+
+    public JwtGenerator(IConfiguration configuration)
+    {
+        _configuration = configuration;
+    }
     public string CreateToken(User user)
     {
         Env.Load();
