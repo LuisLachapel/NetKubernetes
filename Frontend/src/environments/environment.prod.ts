@@ -1,18 +1,14 @@
-import dotenv from "dotenv";
-
-dotenv.config();
-
 export const environment = {
   production: true,
   name: 'prod',
   firebase: {
-    firebaseConfig: {
-      apiKey: process.env['FIREBASE_API_KEY'],
-      authDomain: process.env['FIREBASE_AUTH_DOMAIN'],
-      projectId: process.env['FIREBASE_PROJECT_ID'],
-      storageBucket: process.env['FIREBASE_STORAGE_BUCKET'],
-      messagingSenderId: process.env['FIREBASE_MESSAGING_SENDER_ID'],
-      appId: process.env['FIREBASE_APP_ID']
+    config: {
+      apiKey: "AIzaSyBiFJqL5xctyfJZ_UhT9epuSsZm1cS_rRc",
+      authDomain: "property-app-20d79.firebaseapp.com",
+      projectId: "property-app-20d79",
+      storageBucket: "property-app-20d79.firebasestorage.app",
+      messagingSenderId: "253902780112",
+      appId: "1:253902780112:web:e46b6bfedffef4f61710d5"
     }
   }
 };
