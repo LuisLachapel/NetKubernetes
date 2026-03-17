@@ -1,13 +1,13 @@
 @use "colors";
 @use "vendor";
-@use "fonts";
+@use "fonts.scss" as f;
 
 
 html, body {
     height: 100%;
     margin: 0 auto;
-    font-family: $base-font-family;
-    font-size: $base-font-size;
-    line-height: $base-line-height;
+    font-family: f.$base-font-family;
+    font-size: f.$base-font-size;
+    line-height: f.$base-line-height;
     background-color: white;
 }
