@@ -1,0 +1,40 @@
+@use '../../../../styles/colors.scss' as c;
+
+.files-upload__header{
+    margin-bottom: 12px;
+    padding-left: 16px;
+}
+.files-upload__content{
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    
+}
+
+.dropzone{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border: 2px dashed c.$primary-light;
+    border-radius: 4px;
+    padding: 20px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.file{
+    &__input{
+        display: none;
+    }
+
+    &__label{
+        color: c.$primary;
+        &:hover{
+            color: c.$primary-dark;
+            cursor: pointer;
+        }
+    }
+}
