@@ -1,18 +1,17 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 import { SpinnerComponent } from './shared/indicators/spinner/spinner.component';
+import { FilesUploadComponent } from './shared/popups/files-upload/files-upload.component';
 import { Firestore, collection, collectionData } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
-import { IndicatorsModule } from './shared/indicators';
+import { FilesUploadDirective } from "./shared/popups/files-upload/files-upload.directive";
 //import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 @Component({
   selector: 'app-root',
   imports: [
     //RouterOutlet,
     SpinnerComponent,
-    //BrowserAnimationsModule
-
-  ],
+    FilesUploadDirective
+],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
