@@ -1,19 +1,25 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-
+import { SpinnerComponent } from './shared/indicators/spinner/spinner.component';
 import { Firestore, collection, collectionData } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
-
+import { IndicatorsModule } from './shared/indicators';
+//import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [
+    //RouterOutlet,
+    SpinnerComponent,
+    //BrowserAnimationsModule
+
+  ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
 
   title = 'cli-inmueble-app';
-
+  showSpinner = false;
   private firestore = inject(Firestore);
 
   ngOnInit() {
@@ -26,6 +32,10 @@ export class AppComponent implements OnInit {
       console.log(data);
     });
 
+  }
+
+  onToggleSpinner(): void{
+    this.showSpinner = !this.showSpinner;
   }
 
 }
