@@ -4,7 +4,7 @@
     </div>
 
     <div class="files-upload__content">
-        <div class="dropzone">
+        <div class="dropzone" appDropZone (hovered)="toggleHover($event)" [class.hovered]="isHovering" >
             <div class="dropzone__label">Deja tus archivos aqui</div>
         <div class="dropzone__file">
             <label class="file">
