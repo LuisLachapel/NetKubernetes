@@ -1,0 +1,21 @@
+<div class="upload">
+    {{ file.name }}
+
+    <progress
+        class="upload__progress"
+        [value]="(percentage$ | async) ?? 0"
+        max="100">
+    </progress>
+
+    <div class="upload__info">
+        <span *ngIf="!downloadUrl">Subiendo...</span>
+
+        <a *ngIf="downloadUrl"
+           class="app-a"
+           [href]="downloadUrl"
+           target="_blank"
+           rel="noopener">
+           Descargar
+        </a>
+    </div>
+</div>

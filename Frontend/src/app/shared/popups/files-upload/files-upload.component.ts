@@ -1,7 +1,8 @@
 import { Component, Inject } from '@angular/core';
 import { DropZoneDirective } from "./directives/drop-zone/drop-zone.directive";
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { NgIf } from '@angular/common';
+import { NgIf, NgForOf } from '@angular/common';
+import { UploadComponent } from './components/upload/upload.component';
 
 export interface DialogData {
   multiple: boolean;
@@ -10,7 +11,7 @@ export interface DialogData {
 
 @Component({
   selector: 'app-files-upload',
-  imports: [DropZoneDirective, NgIf],
+  imports: [DropZoneDirective, NgIf, NgForOf,UploadComponent],
   templateUrl: './files-upload.component.html',
   styleUrl: './files-upload.component.scss'
 })
@@ -58,5 +59,9 @@ export class FilesUploadComponent {
 
 
     console.log(files);
+  }
+
+  onUploadComplete(url: string ): void {
+    this.filesURLs.push(url)
   }
 }

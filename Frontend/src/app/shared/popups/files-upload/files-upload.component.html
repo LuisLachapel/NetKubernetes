@@ -4,6 +4,7 @@
     </div>
 
     <div class="files-upload__content">
+        <ng-container *ngIf="!files.length"> 
         <div class="dropzone" appDropZone (hovered)="toggleHover($event)" [class.hovered]="isHovering" (dropped)="onDrop($event)" >
             <div class="dropzone__label">Deja tus archivos aqui</div>
         <div class="dropzone__file">
@@ -13,6 +14,11 @@
             </label>
         </div>
         </div>
+        </ng-container>
+
+        <ng-container *ngIf="files">
+            <app-upload *ngFor="let file of files" [file]="file" (completed)="onUploadComplete($event)"></app-upload>
+        </ng-container>
 
         <div class="error" *ngIf="isError">
 
