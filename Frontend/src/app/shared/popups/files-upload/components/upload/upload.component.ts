@@ -1,11 +1,11 @@
 import { Component, OnInit, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { supabase } from '../../../../../core/supabase.client';
-
+import { FileSizePipe } from '../../pipes/file-size/file-size.pipe';
 @Component({
   selector: 'app-upload',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FileSizePipe],
   templateUrl: './upload.component.html',
   styleUrls: ['./upload.component.scss']
 })
