@@ -1,17 +1,29 @@
 @use '../../../../styles/colors.scss' as c;
 
+.files-upload {
+  display: flex;
+  flex-direction: column;
+  height: 100%; // ⬅️ ocupa todo el alto del modal
+}
+
 .files-upload__header {
-    margin-bottom: 12px;
-    padding-left: 16px;
+  margin-bottom: 12px;
+  padding-left: 16px;
 }
 
 .files-upload__content {
-    flex-grow: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  flex-grow: 1; // ⬅️ ocupa el espacio libre entre header y footer
+  display: flex;
+  justify-content: center; // centro horizontal
+  align-items: center;     // centro vertical
+  padding: 16px;
+}
 
-
+.files-upload__footer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
 }
 
 .dropzone {
@@ -25,7 +37,7 @@
   width: 100%;
   max-width: 420px;
 
-  &.hovered {   // misma clase + modificador
+  &.hovered {
     border: 2px solid c.$primary;
 
     .dropzone__label,
@@ -36,22 +48,22 @@
 }
 
 .file {
-    &__input {
-        display: none;
-    }
+  &__input {
+    display: none;
+  }
 
-    &__label {
-        color: c.$primary;
+  &__label {
+    color: c.$primary;
 
-        &:hover {
-            color: c.$primary-dark;
-            cursor: pointer;
-        }
+    &:hover {
+      color: c.$primary-dark;
+      cursor: pointer;
     }
+  }
 }
 
-.error{
-    color: c.$error;
-    text-align: center;
-    padding: 12px;
+.error {
+  color: c.$error;
+  text-align: center;
+  padding: 12px;
 }
