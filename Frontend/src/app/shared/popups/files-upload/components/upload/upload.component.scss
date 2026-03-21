@@ -1,31 +1,67 @@
 @use '../../../../../../styles/colors.scss' as c;
 
 .upload {
-    padding: 12;
-    border-radius: 4px;
-    background: rgba(0,0,0,0.05);
-    margin-top: 12px;
+  padding: 12px;
+  border-radius: 6px;
+  background: c.$base-light;
+  border: 1px solid c.$base-dark;
+  margin-top: 12px;
 
-    &__progress {
-        width: 100%;
-        &::-webkit-progress-value{
-            transition:  width 0.1s ease;
-        }
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  // Nombre del archivo
+  &__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: c.$on-base;
+    word-break: break-word;
+  }
+
+  // Contenedor estado / link
+  &__info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  // Texto "Subiendo..."
+  &__status {
+    color: c.$primary;
+    font-weight: 600;
+  }
+
+  // Link "Ver imagen"
+  &__link {
+    text-decoration: none;
+    font-weight: 600;
+    color: c.$primary;
+    transition: color 0.2s ease, opacity 0.2s ease;
+
+    &:hover {
+      color: c.$primary-dark;
+      opacity: 0.85;
     }
+  }
 
-    &__info{
-        display: flex;
-        justify-content: space-between;
-    }
+  // Estado éxito (por si lo agregas luego)
+  &--success {
+    border-color: c.$success;
+    background: rgba(c.$success, 0.08);
+  }
 
-
+  // Estado error (por si lo agregas luego)
+  &--error {
+    border-color: c.$error;
+    background: rgba(c.$error, 0.08);
+  }
 }
 
-.button{
-    display: inline-block;
-    margin: 2px 4px;
-}
-
-.app-a{
-    margin-right: 0;
+// Botones genéricos
+.button {
+  display: inline-block;
+  margin: 2px 4px;
 }

@@ -1,7 +1,6 @@
-import { Component, OnInit, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
+import { Component, OnInit, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Storage, ref, uploadBytesResumable, getDownloadURL } from '@angular/fire/storage';
-import { Observable, Subject } from 'rxjs';
+import { supabase } from '../../../../../core/supabase.client';
 
 @Component({
   selector: 'app-upload',
@@ -10,51 +9,42 @@ import { Observable, Subject } from 'rxjs';
   templateUrl: './upload.component.html',
   styleUrls: ['./upload.component.scss']
 })
-export class UploadComponent implements OnInit, OnDestroy {
+export class UploadComponent implements OnInit {
 
   @Input() file!: File;
   @Output() completed = new EventEmitter<string>();
 
-  percentage$!: Observable<number>;
+  percentage = 0;
   downloadUrl!: string;
-
-  private task!: ReturnType<typeof uploadBytesResumable>;
-  private destroy$ = new Subject<void>();
-
-  constructor(private storage: Storage) {}
+  uploading = false;
 
   ngOnInit(): void {
-    this.startUpload();
+    this.upload();
   }
 
-  startUpload(): void {
-    const path = `${this.file.type.split('/')[0]}/${Date.now()}_${this.file.name}`;
-    const storageRef = ref(this.storage, path);
+  async upload() {
+    this.uploading = true;
 
-    this.task = uploadBytesResumable(storageRef, this.file);
+    const filePath = `public/${Date.now()}_${this.file.name}`;
 
-    this.percentage$ = new Observable<number>((observer) => {
-      this.task.on('state_changed',
-        (snapshot) => {
-          const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-          observer.next(progress);
-        },
-        (error) => observer.error(error),
-        async () => {
-          this.downloadUrl = await getDownloadURL(this.task.snapshot.ref);
-          this.completed.emit(this.downloadUrl);
-          observer.complete();
-        }
-      );
-    });
-  }
+    const { data, error } = await supabase.storage
+      .from('images')
+      .upload(filePath, this.file, {
+        cacheControl: '3600',
+        upsert: false
+      });
 
-  cancelUpload(): void {
-    if (this.task) this.task.cancel();
-  }
+    if (error) {
+      console.error(error);
+      return;
+    }
 
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
+    const { data: urlData } = supabase.storage
+      .from('images')
+      .getPublicUrl(filePath);
+
+    this.downloadUrl = urlData.publicUrl;
+    this.completed.emit(this.downloadUrl);
+    this.uploading = false;
   }
 }
