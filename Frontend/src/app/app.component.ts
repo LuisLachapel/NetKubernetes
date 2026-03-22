@@ -4,13 +4,17 @@ import { FilesUploadComponent } from './shared/popups/files-upload/files-upload.
 import { NotificationService } from './services';
 import { Observable } from 'rxjs';
 import { FilesUploadDirective } from "./shared/popups/files-upload/files-upload.directive";
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { RouterOutlet } from '@angular/router';
 //import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 @Component({
   selector: 'app-root',
   imports: [
     //RouterOutlet,
     //SpinnerComponent,
-    FilesUploadDirective
+    //FilesUploadDirective,
+    MatSidenavModule,
+    RouterOutlet  
 ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'

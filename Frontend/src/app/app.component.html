@@ -1,8 +1,11 @@
-<button (click)="onToggleSpinner()">Spinner</button>
+<mat-sidenav-container>
+    <mat-sidenav #menu>
+        <p>Hola peter</p>
+    </mat-sidenav>
 
-<!---<app-spinner></app-spinner>>-->
+    <mat-sidenav-content>
+        <button (click)="menu.toggle()">Abrir menu</button>
+        <router-outlet></router-outlet>
+    </mat-sidenav-content>
 
-<button appFilesUpload [multiple]="true" (changed)="onFilesChanged($event)">Subir imagenes</button>
-
-<button (click)="onSuccess()">Mensaje de exito</button>
-<button (click)="onError()">Mensaje de error</button>
+</mat-sidenav-container>
