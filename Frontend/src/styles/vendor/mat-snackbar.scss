@@ -1,7 +1,11 @@
 @use '../colors.scss' as c;
 
-.mat-snackbar {
-  &._error {
-    background: c.$error;
-  }
+.mat-snackbar_error .mdc-snackbar__surface {
+  background-color: c.$error !important;
+  color: c.$on-error !important;
+}
+
+.mat-snackbar_success .mdc-snackbar__surface {
+  background-color: c.$success !important;
+  color: c.$on-success !important;
 }

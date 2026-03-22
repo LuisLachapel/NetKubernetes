@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { SpinnerComponent } from './shared/indicators/spinner/spinner.component';
 import { FilesUploadComponent } from './shared/popups/files-upload/files-upload.component';
-
+import { NotificationService } from './services';
 import { Observable } from 'rxjs';
 import { FilesUploadDirective } from "./shared/popups/files-upload/files-upload.directive";
 //import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
@@ -21,6 +21,8 @@ export class AppComponent implements OnInit {
   showSpinner = false;
   //private firestore = inject(Firestore);
 
+  constructor(private notification: NotificationService){}
+
   ngOnInit() {
 
     
@@ -34,5 +36,14 @@ export class AppComponent implements OnInit {
   onFilesChanged(urls: string | string[]): void{
     console.log('urls', urls)
   }
+
+  onSuccess(): void {
+    this.notification.success("El procedimiento fue exitoso")
+  }
+
+  onError(): void {
+    this.notification.error("El procedimiento fallo")
+  }
+
 
 }

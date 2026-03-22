@@ -4,3 +4,5 @@
 
 <button appFilesUpload [multiple]="true" (changed)="onFilesChanged($event)">Subir imagenes</button>
 
+<button (click)="onSuccess()">Mensaje de exito</button>
+<button (click)="onError()">Mensaje de error</button>
