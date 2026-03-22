@@ -1,0 +1,51 @@
+/* ====== MENÚ NORMAL (desktop) ====== */
+.navegacion-menu {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin-left: auto;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0;
+  align-items: center;
+}
+
+/* Links */
+.navegacion-menu a {
+  text-decoration: none;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.navegacion-menu a:hover,
+.navegacion-menu a:active {
+  color: #DBCDE6;
+}
+
+
+/* ====== TABLETS ====== */
+@media (max-width: 900px) {
+  .navegacion-menu {
+    gap: 12px;
+  }
+}
+
+
+/* ====== MÓVILES ====== */
+@media (max-width: 600px) {
+
+  .navegacion-menu {
+    flex-direction: column;   /* vertical */
+    position: absolute;
+    top: 64px;                /* altura del toolbar */
+    right: 0;
+    background: #3f51b5;      /* mismo color del toolbar */
+    width: 200px;
+    padding: 16px;
+    gap: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-radius: 0 0 0 12px;
+  }
+
+}

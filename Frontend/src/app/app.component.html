@@ -4,8 +4,11 @@
     </mat-sidenav>
 
     <mat-sidenav-content>
-        <button (click)="menu.toggle()">Abrir menu</button>
+        <app-header></app-header>
+
+        <main>
         <router-outlet></router-outlet>
+        </main>
     </mat-sidenav-content>
 
 </mat-sidenav-container>

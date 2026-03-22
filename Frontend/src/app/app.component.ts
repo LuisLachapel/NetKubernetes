@@ -5,7 +5,12 @@ import { NotificationService } from './services';
 import { Observable } from 'rxjs';
 import { FilesUploadDirective } from "./shared/popups/files-upload/files-upload.directive";
 import { MatSidenavModule } from '@angular/material/sidenav';
+import {MatToolbarModule} from '@angular/material/toolbar';
 import { RouterOutlet } from '@angular/router';
+import {MatIconModule} from '@angular/material/icon';
+import {MatButtonModule} from '@angular/material/button';
+import { HeaderComponent } from './components/header/header.component';
+
 //import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 @Component({
   selector: 'app-root',
@@ -14,7 +19,11 @@ import { RouterOutlet } from '@angular/router';
     //SpinnerComponent,
     //FilesUploadDirective,
     MatSidenavModule,
-    RouterOutlet  
+    RouterOutlet,
+    MatToolbarModule,
+    MatIconModule,
+    MatButtonModule,
+    HeaderComponent
 ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
