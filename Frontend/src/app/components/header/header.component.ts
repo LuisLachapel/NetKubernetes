@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, Output , EventEmitter} from '@angular/core';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
@@ -11,4 +11,11 @@ import {MatButtonModule} from '@angular/material/button';
 })
 export class HeaderComponent {
 
+  @Output() menuToggle = new EventEmitter<void>();
+  
+  
+  onMenuToggleDispatch(): void{
+    this.menuToggle.emit();
+
+  }
 }

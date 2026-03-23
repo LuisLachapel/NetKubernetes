@@ -10,6 +10,8 @@ import { RouterOutlet } from '@angular/router';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import { HeaderComponent } from './components/header/header.component';
+import { MenuListComponent } from './components/menu-list/menu-list.component';
+
 
 //import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 @Component({
@@ -23,7 +25,8 @@ import { HeaderComponent } from './components/header/header.component';
     MatToolbarModule,
     MatIconModule,
     MatButtonModule,
-    HeaderComponent
+    HeaderComponent,
+    MenuListComponent
 ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
