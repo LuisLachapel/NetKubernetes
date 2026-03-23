@@ -9,7 +9,8 @@ import { WelcomeComponent } from './welcome.component';
   imports: [
     CommonModule,
     WelcomeRoutingModule,
-    WelcomeComponent
+    WelcomeComponent,
+    
   ]
 })
 export class WelcomeModule { }
