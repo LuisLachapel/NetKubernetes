@@ -2,15 +2,39 @@ import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { routes } from './app.routes';
+
 import { provideFirestore, getFirestore } from '@angular/fire/firestore';
 
+import { provideStore } from '@ngrx/store';
+import { provideEffects } from '@ngrx/effects';
+import { provideStoreDevtools } from '@ngrx/store-devtools';
+
+import { provideHttpClient } from '@angular/common/http';
+
+import { environment } from '@src/environments/environment';
+import { reducers, effects } from './store';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideAnimations(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
+
+    provideHttpClient(),
+
     provideFirestore(() => getFirestore()),
-    
+
+    provideStore(reducers, {
+      runtimeChecks: {
+        strictActionImmutability: true,
+        strictStateImmutability: true
+      }
+    }),
+
+    provideEffects(effects),
+
+    ...(!environment.production
+      ? [provideStoreDevtools({ maxAge: 50 })]
+      : [])
   ]
 };
