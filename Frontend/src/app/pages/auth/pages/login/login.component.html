@@ -1,1 +1,21 @@
-<p>login works!</p>
+<section >
+
+    <mat-card>
+        <form #f="ngForm" (ngSubmit)="loginUser(f)">
+            <mat-form-field appearance="outline">
+                <mat-label>Ingrese el email</mat-label>
+                <input type="email" matInput placeholder="Email" name="email" ngModel required>
+                <mat-error>Debe ingresar un email valido</mat-error>
+            </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Ingrese el password</mat-label>
+                <input type="password" matInput placeholder="Password" name="password" ngModel required>
+                <mat-error>Debe ingresar un password</mat-error>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" type="submit">Enviar</button>
+        </form>
+    </mat-card>
+
+</section>

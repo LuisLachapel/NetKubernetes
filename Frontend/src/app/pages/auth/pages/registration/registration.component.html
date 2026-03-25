@@ -1,1 +1,53 @@
-<p>registration works!</p>
+<section >
+
+    <mat-card>
+        <form #f="ngForm" (ngSubmit)="registerUser(f)">
+
+            <mat-form-field appearance="outline">
+                <mat-label>Ingrese el Nombre</mat-label>
+                <input type="text" matInput placeholder="Nombre" name="name" ngModel required>
+                <mat-error>Debe ingresar un nombre</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Ingrese el Apellido</mat-label>
+                <input type="text" matInput placeholder="Apellido" name="lastname" ngModel required>
+                <mat-error>Debe ingresar un apellido</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Ingrese el Username</mat-label>
+                <input type="text" matInput placeholder="Username" name="username" ngModel required>
+                <mat-error>Debe ingresar un username</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Ingrese un telefono</mat-label>
+                <input type="text" matInput placeholder="Telefono" name="phone" ngModel required>
+                <mat-error>Debe ingresar un telefono</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Ingrese el email</mat-label>
+                <input type="email" matInput placeholder="Email" name="email" ngModel required>
+                <mat-error>Debe ingresar un email valido</mat-error>
+            </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Ingrese el password</mat-label>
+                <input type="password" matInput placeholder="Password" name="password" ngModel required minlength="7">
+                <mat-error>El password debe tener un minimo de 7 caracteres</mat-error>
+            </mat-form-field>
+
+             <mat-form-field appearance="outline">
+                <mat-label>Confirma el password</mat-label>
+                <input type="password" matInput placeholder="Confirma el Password" name="Confirmedpassword" ngModel required minlength="7">
+                <mat-error>Debe ingresar el mismo password</mat-error>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" type="submit">Enviar</button>
+        </form>
+    </mat-card>
+
+</section>
+
