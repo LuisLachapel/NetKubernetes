@@ -13,9 +13,12 @@ import { provideHttpClient } from '@angular/common/http';
 
 import { environment } from '@src/environments/environment';
 import { reducers, effects } from './store';
+import { NotificationService } from './services';
+import * as fromUser from './store/user';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    NotificationService,
     provideAnimations(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
@@ -31,7 +34,9 @@ export const appConfig: ApplicationConfig = {
       }
     }),
 
-    provideEffects(effects),
+    
+
+    provideEffects([fromUser.UserEffects]),
 
     ...(!environment.production
       ? [provideStoreDevtools({ maxAge: 50 })]

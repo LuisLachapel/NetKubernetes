@@ -37,7 +37,7 @@ export class InitAuthorized implements Action{
 }
 
 export class InitUnauthorized implements Action{
-    readonly type = Types.INIT_AUTHORIZED;
+    readonly type = Types.INIT_UNAUTHORIZED;
     constructor(){}
 }
 
@@ -92,19 +92,20 @@ export class SignOutError implements Action{
     constructor(public error: string){}
 }
 
-export type All = Init
- InitAuthorized
- InitUnauthorized
- InitError
- SignInEmail
- SignInEmailSuccess
- SignInEmailError
- SignUpEmail
- SignUpEmailSuccess
- SignUpEmailError
- SignOut
- SignOutSuccess
- SignOutError;
+export type All =
+  | Init
+  | InitAuthorized
+  | InitUnauthorized
+  | InitError
+  | SignInEmail
+  | SignInEmailSuccess
+  | SignInEmailError
+  | SignUpEmail
+  | SignUpEmailSuccess
+  | SignUpEmailError
+  | SignOut
+  | SignOutSuccess
+  | SignOutError;
  
 
 
