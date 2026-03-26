@@ -9,21 +9,23 @@ import { provideStore } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 
-import { provideHttpClient } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 import { environment } from '@src/environments/environment';
 import { reducers, effects } from './store';
 import { NotificationService } from './services';
 import * as fromUser from './store/user';
+import { AuthInterceptor } from './auth-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    {provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true},
     NotificationService,
     provideAnimations(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
 
-    provideHttpClient(),
+    provideHttpClient(withInterceptorsFromDi()),
 
     provideFirestore(() => getFirestore()),
 

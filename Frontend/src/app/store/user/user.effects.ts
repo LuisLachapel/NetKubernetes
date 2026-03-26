@@ -32,7 +32,7 @@ export class UserEffects {
         switchMap(userData =>
           this.httpClient.post<UserResponse>(`${environment.url}api/User/register`, userData).pipe(
             tap((response: UserResponse) => {
-              localStorage.setItem('token', JSON.stringify(response.token));
+              localStorage.setItem('token', response.token);
               this.router.navigate(['/']);
             }),
             map((response: UserResponse) =>
@@ -54,7 +54,7 @@ export class UserEffects {
         switchMap(userData =>
           this.httpClient.post<UserResponse>(`${environment.url}api/User/login`, userData).pipe(
             tap((response: UserResponse) => {
-              localStorage.setItem('token', JSON.stringify(response.token));
+              localStorage.setItem('token', response.token);
               this.router.navigate(['/']);
             }),
             map((response: UserResponse) =>

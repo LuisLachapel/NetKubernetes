@@ -5,10 +5,5 @@ export interface User {
     phone: string;
     username: string;
     email: string;
-   token: Token
-}
-
-interface Token{
-    refresh: string;
-    access: string
+   token: string
 }
