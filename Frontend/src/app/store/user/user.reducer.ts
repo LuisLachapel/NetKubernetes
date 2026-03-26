@@ -26,7 +26,7 @@ export function reducer(state = initialState, action: fromActions.All | any): Us
         }
 
         case fromActions.Types.INIT_AUTHORIZED:{
-            return {...state,loading:false, entity: action.user, id: null, error: null}
+            return {...state,loading:false, entity: action.user, id: action.email, error: null}
         }
 
         case fromActions.Types.INIT_ERROR: {
@@ -44,7 +44,7 @@ export function reducer(state = initialState, action: fromActions.All | any): Us
         }
 
         case fromActions.Types.SIGIN_IN_EMAIL_SUCCESS: {
-            return {...state, loading: false, entity: action.user, id: action.id, error: null}
+            return {...state, loading: false, entity: action.user, id: action.email, error: null}
         }
 
         case fromActions.Types.SIGIN_IN_EMAIL_ERROR: {
@@ -58,7 +58,7 @@ export function reducer(state = initialState, action: fromActions.All | any): Us
         }
 
         case fromActions.Types.SIGN_UP_EMAIL_SUCCESS: {
-            return {...state, loading: false, entity: action.user, id:action.id, error: null}
+            return {...state, loading: false, entity: action.user, id:action.email, error: null}
         }
 
         case fromActions.Types.SIGN_UP_EMAIL_ERROR: {
