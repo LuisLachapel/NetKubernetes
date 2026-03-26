@@ -9,7 +9,7 @@
                     <li><a *ngIf="!isAuthorized" routerLink="auth/registration">Registrar</a></li>
                     <li><a *ngIf="!isAuthorized" routerLink="auth/login">Login</a></li>
                     <li><a *ngIf="isAuthorized" routerLink="/">Home</a></li>
-                    <li (click)="onSignOut()"><a *ngIf="isAuthorized" routerLink="/">Salir</a></li>
+                    <li (click)="onSignOut()"><a *ngIf="isAuthorized">Salir</a></li>
                 </ul>
             
 </mat-toolbar>

@@ -77,7 +77,8 @@ export class AppComponent implements OnInit {
   onSignOut(): void{
     localStorage.removeItem('token');
     this.store.dispatch(new fromUser.SignOut());
-    this.router.navigate(['/']);
+    this.router.navigate(['/auth/login']);
+
   }
 
 
