@@ -31,7 +31,7 @@ export class RegistrationComponent implements OnInit {
     if(form.valid){
       const userCreateRequest : fromUser.UserCreateRequest = {
         name: form.value.name,
-        lastname: form.value.lastname,
+        lastName: form.value.lastname,
         username: form.value.username,
         phone: form.value.phone,
         email: form.value.email,

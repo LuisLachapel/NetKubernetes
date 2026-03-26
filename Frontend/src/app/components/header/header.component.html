@@ -5,9 +5,11 @@
             <span>Edificaciones store</span>
            
                 <ul class="navegacion-menu">
-                    <li><a routerLink="auth/registration">Registrar</a></li>
-                    <li><a routerLink="auth/login">Login</a></li>
-                    <li><a routerLink="/">Home</a></li>
+                    <li><a>{{user ? user.name + ' ' + user.lastName : null}}</a></li>
+                    <li><a *ngIf="!isAuthorized" routerLink="auth/registration">Registrar</a></li>
+                    <li><a *ngIf="!isAuthorized" routerLink="auth/login">Login</a></li>
+                    <li><a *ngIf="isAuthorized" routerLink="/">Home</a></li>
+                    <li (click)="onSignOut()"><a *ngIf="isAuthorized" routerLink="/">Salir</a></li>
                 </ul>
             
 </mat-toolbar>
