@@ -19,9 +19,14 @@
         <span class="navegacion-list-label">Contacto</span>
     </a>
 
-    <a *ngIf="isAuthorized" mat-list-item (click)="closeMenu()">
+    <a *ngIf="isAuthorized" mat-list-item (click)="closeMenu()" routerLink="inmueble/nuevo">
         <mat-icon>add</mat-icon>
-        <span class="navegacion-list-label">Nuevo Producto</span>
+        <span class="navegacion-list-label">Nuevo inmueble</span>
+    </a>
+
+    <a *ngIf="isAuthorized" mat-list-item (click)="closeMenu()" routerLink="inmueble/lista">
+        <mat-icon>list</mat-icon>
+        <span class="navegacion-list-label">Inmuebles</span>
     </a>
 
     <a *ngIf="isAuthorized" mat-list-item (click)="onSignOut()" (click)="closeMenu()">
