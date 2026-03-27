@@ -1,0 +1,10 @@
+@use '../../../../styles/colors.scss' as c;
+
+
+.photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: c.$sencondary;
+    background-size: cover;
+}
