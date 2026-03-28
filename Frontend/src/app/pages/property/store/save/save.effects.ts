@@ -16,6 +16,22 @@ export class SaveEffects {
   private router = inject(Router);
   private notification = inject(NotificationService);
 
+
+  read = createEffect(() =>
+    this.actions$.pipe(
+      ofType(fromActions.Types.READ),
+      switchMap(() =>
+        this.httpClient.get<PropertyResponse[]>(`${environment.url}api/Property`)
+       .pipe(
+        delay(1000),
+        map((property: PropertyResponse[]) => new fromActions.ReadSuccess(property)),
+        catchError(err => of(new fromActions.ReadError(err.message)))
+       )
+      )
+    )
+  );
+
+
   create = createEffect(() =>
     this.actions$.pipe(
       ofType(fromActions.Types.CREATE),

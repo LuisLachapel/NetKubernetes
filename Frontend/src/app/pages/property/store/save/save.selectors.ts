@@ -10,3 +10,8 @@ export const getListState = createSelector(
 export const getLoading = createSelector(
     getListState, (state: ListState) => state.loading
 )
+
+export const getProperties = createSelector(
+    getListState, (state: ListState) => state.properties
+
+)
