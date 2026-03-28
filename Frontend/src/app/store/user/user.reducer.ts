@@ -1,6 +1,6 @@
 import { UserResponse } from "./user.models";
 import * as fromActions from './user.actions';
-import { average } from "firebase/firestore";
+
 
 export interface UserState {
     entity: UserResponse | null;

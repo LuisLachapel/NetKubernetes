@@ -1,9 +1,6 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { SpinnerComponent } from './shared/indicators/spinner/spinner.component';
-import { FilesUploadComponent } from './shared/popups/files-upload/files-upload.component';
+import { Component, OnInit} from '@angular/core';
 import { NotificationService } from './services';
 import { Observable } from 'rxjs';
-import { FilesUploadDirective } from "./shared/popups/files-upload/files-upload.directive";
 import { MatSidenavModule } from '@angular/material/sidenav';
 import {MatToolbarModule} from '@angular/material/toolbar';
 import { Router, RouterOutlet } from '@angular/router';

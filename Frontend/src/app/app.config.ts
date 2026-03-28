@@ -16,6 +16,8 @@ import { reducers, effects } from './store';
 import { NotificationService } from './services';
 import * as fromUser from './store/user';
 import { AuthInterceptor } from './auth-interceptor';
+import { StoreModule } from '@ngrx/store';
+import { SaveEffects } from './pages/property/store/save';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -38,7 +40,10 @@ export const appConfig: ApplicationConfig = {
 
     
 
-    provideEffects([fromUser.UserEffects]),
+    provideEffects([
+  fromUser.UserEffects,
+  SaveEffects
+]),
 
     ...(!environment.production
       ? [provideStoreDevtools({ maxAge: 50 })]

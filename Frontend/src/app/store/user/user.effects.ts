@@ -23,7 +23,7 @@ export class UserEffects {
     private notification: NotificationService,
     private router: Router
   ) {
-    console.log('Actions$', this.actions$);
+    
 
     this.signUpEmail$ = createEffect(() =>
       this.actions$.pipe(

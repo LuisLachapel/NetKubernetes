@@ -1,7 +1,8 @@
 export interface Property {
     id: number,
     name: string,
-    photo: string,
+    picture: string,
     price: number,
-    CreateDate: Date
+    CreateDate: Date,
+    address: string
 }
