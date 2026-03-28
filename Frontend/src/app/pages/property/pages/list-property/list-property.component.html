@@ -1,1 +1,26 @@
-<pre>{{property$ | async | json}}</pre>
+
+<section class="container">
+    <ul class="cards" *ngIf="properties$ | async as properties">
+        <li class="cards__item" *ngFor="let property of properties">
+            <mat-card class="example-card">
+                <mat-card-header>
+                    <mat-card-title>{{property.name}}</mat-card-title>
+                    <mat-card-subtitle>Precio {{property.price}}</mat-card-subtitle>
+                </mat-card-header>
+
+                <img mat-card-image src="{{property.picture ? property.picture : pictureDefault}}" alt="{{property.name}}">
+                <mat-card-content>
+                    <p>
+                        {{property.address}}
+                    </p>
+                </mat-card-content>
+                <mat-card-actions>
+                    <button mat-button>Ver</button>
+                    <button mat-button>Comprar</button>
+                </mat-card-actions>
+            </mat-card>
+        </li>
+    </ul>
+
+
+</section>

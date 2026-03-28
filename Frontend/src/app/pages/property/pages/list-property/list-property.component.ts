@@ -5,20 +5,21 @@ import * as fromRoot from '@app/store';
 import * as fromList from '../../store/save';
 import { PropertyResponse } from '../../store/save';
 import { Observable } from 'rxjs';
-import { AsyncPipe,JsonPipe } from '@angular/common';
+import { AsyncPipe,  NgForOf } from '@angular/common';
 import { select, Store } from '@ngrx/store';
+import { NgIf} from "@angular/common";
 
 @Component({
   selector: 'app-list-property',
-  imports: [MatButtonModule, MatCardModule, AsyncPipe,JsonPipe],
+  imports: [MatButtonModule, MatCardModule, AsyncPipe, NgIf, NgForOf],
   templateUrl: './list-property.component.html',
   styleUrl: './list-property.component.scss'
 })
 export class ListPropertyComponent implements OnInit {
-  property$ !: Observable<PropertyResponse[] | null>
+  properties$ !: Observable<PropertyResponse[] | null>
   loading$ ! : Observable<boolean | null>
 
-  pictureDefault: string = ""
+  pictureDefault: string = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTH7udEqmFFX7dqJ0c4pjW_mSXmnStXslvCAQ&s"
   constructor(private store: Store<fromRoot.State>){
 
   }
@@ -26,7 +27,7 @@ export class ListPropertyComponent implements OnInit {
   ngOnInit(): void {
     this.store.dispatch(new fromList.Read());
     this.loading$ = this.store.pipe(select(fromList.getLoading));
-    this.property$ = this.store.pipe(select(fromList.getProperties));
+    this.properties$ = this.store.pipe(select(fromList.getProperties));
     
   }
 }
